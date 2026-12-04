@@ -8,11 +8,11 @@ export const metadata = pageMetadata('Media Kit | JanPoll — Voice of People','
 async function loadStats(){
  try{
   const [polls,totals,records,states]=await Promise.all([
-   db.poll.findMany({select:{active:true,createdAt:true,deadlineDays:true}}),
+   db.poll.findMany({where:{OR:[{dailyStartsAt:null},{dailyStartsAt:{lte:new Date()}}]},select:{active:true,createdAt:true,deadlineDays:true,dailyStartsAt:true,dailyEndsAt:true}}),
    db.pollOption.aggregate({_sum:{voteCount:true}}),db.vote.count(),
    db.poll.groupBy({by:['stateCode'],where:{scope:'STATE',stateCode:{not:null}},_count:{_all:true}}),
   ]);
-  return {polls:polls.length,open:polls.filter(isPollOpen).length,votes:totals._sum.voteCount??0,records,states:states.length};
+  return {polls:polls.length,open:polls.filter(poll=>isPollOpen(poll)).length,votes:totals._sum.voteCount??0,records,states:states.length};
  }catch(error){console.error('Media kit statistics unavailable',error);return null;}
 }
 const placements=[
