@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     const allPolls = await db.poll.findMany({
+      where: { OR: [{ dailyStartsAt: null }, { dailyStartsAt: { lte: new Date() } }] },
       select: {
         id: true,
         slug: true,
@@ -14,6 +15,8 @@ export async function GET() {
         active: true,
         createdAt: true,
         deadlineDays: true,
+        dailyStartsAt: true,
+        dailyEndsAt: true,
         options: {
           select: { id: true, text: true, voteCount: true },
           orderBy: { createdAt: 'asc' },
