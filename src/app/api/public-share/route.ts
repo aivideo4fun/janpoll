@@ -51,10 +51,10 @@ export async function POST(request: Request) {
     // Private poll creation remains disabled in the current schema.
     const poll = await db.poll.findUnique({
       where: { id: pollId },
-      select: { id: true, shareCode: true },
+      select: { id: true, shareCode: true, dailyStartsAt: true },
     });
 
-    if (!poll) {
+    if (!poll || (poll.dailyStartsAt && poll.dailyStartsAt > new Date())) {
       return NextResponse.json(
         { message: 'पोल उपलब्ध नहीं है।' },
         { status: 404 },
