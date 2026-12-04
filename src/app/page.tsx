@@ -21,7 +21,7 @@ import './janpoll-home.css';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'पोल बनाएँ और जनता की राय जानें | JanPoll India',
+  title: 'मुफ्त ऑनलाइन पोल बनाएँ और जनता की राय जानें | JanPoll India',
   description:
     'JanPoll India पर नया पोल बनाएँ, अपना सवाल साझा करें और जनता का जनमत जानें। Create a poll and explore public opinion across India, including Rajasthan sarpanch polls.',
   alternates: {
@@ -273,6 +273,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
     <NationalHero language="hi" />
     <section className="jh-panel jh-create" aria-labelledby="jh-create-title"><div><span className="jh-kicker">आसान • ऑनलाइन • स्थानीय</span><h2 id="jh-create-title">आपकी राय मायने रखती है</h2><p className="jh-section-copy">देश के मुद्दों पर सवाल पूछें और अपनी राय साझा करें।</p><div className="jh-actions"><Link href="/create/national" className="jh-button jh-primary"><Plus aria-hidden="true" /> अपना पोल बनाएं</Link><a href="#live-polls" className="jh-button jh-secondary">पोल देखें</a></div></div><ol className="jh-steps" aria-label="पोल बनाने के तीन कदम">{[{title:'सवाल लिखें',Icon:SquarePen},{title:'विकल्प जोड़ें',Icon:ListChecks},{title:'पोल शेयर करें',Icon:Share2}].map(({title,Icon},i)=><li key={title}><span className="jh-step-number">{i+1}</span><span className="jh-step-icon"><Icon aria-hidden="true" /></span><span>{title}</span></li>)}</ol><p className="jh-create-note">शुरू करने के लिए “अपना पोल बनाएं” दबाएं और Google से लॉगिन करें।</p></section>
     <HomeAnnouncements />
+    <section className="jh-panel" aria-labelledby="trust-home"><h2 id="trust-home">विश्वसनीय जनमत, स्पष्ट जानकारी</h2><p className="jh-section-copy">पोल में भाग लेने वाले लोगों की राय देखें। मतदान के तरीके, सुरक्षा और परिणामों की सीमाओं को समझें।</p><Link href="/trust" className="jh-text-link">JanPoll की पारदर्शिता और मतदान सुरक्षा →</Link></section>
     <section className="jh-panel" aria-labelledby="community-stats"><h2 id="community-stats">JanPoll पर जनता की भागीदारी</h2><dl className="jh-community-stats">
       {[["कुल पोल",data.pollCount],["कुल दर्ज वोट",data.voteCount],["वोट वाले राज्य / UT",trending===null?null:trending.length]].map(([label,value])=><div key={String(label)}><dt>{label}</dt><dd>{metric(value as number|null)}</dd></div>)}
     </dl><p className="jh-metric-note">दर्ज वोट भागीदारी दर्शाते हैं; ये सरकारी चुनाव परिणाम नहीं हैं।</p></section>

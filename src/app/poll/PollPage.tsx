@@ -1,3 +1,4 @@
+import PollTransparency from '@/components/PollTransparency';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -27,6 +28,7 @@ export async function generateMetadata({
     where: { id },
     select: {
       question: true,
+      active: true,
       scope: true,
       stateCode: true,
       districtName: true,
@@ -56,6 +58,7 @@ export async function generateMetadata({
 
   return {
     title: { absolute: title },
+    ...(poll.active ? {} : { robots: { index: false, follow: false } }),
     description,
     twitter: { card: 'summary', title, description },
     keywords: [poll.question, region?.en || 'India', 'JanPoll opinion poll'],
@@ -294,6 +297,7 @@ export default async function PollPage({ params }: Props) {
           alreadyVoted={alreadyVoted}
           isOpen={isOpen}
         />
+        <PollTransparency pollId={poll.id} createdAt={poll.createdAt} accountRequired={accountRequiredForVote(poll)} open={isOpen} totalVotes={poll.options.reduce((sum,option)=>sum+option.voteCount,0)} />
       </div>
     </main>
   );

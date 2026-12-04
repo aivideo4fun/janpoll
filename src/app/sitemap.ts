@@ -18,26 +18,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // हर बार ताज़ा डेटा (build के समय सूची जमी न रहे)
   noStore();
 
-  const now = new Date();
 
   const staticUrls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: now,
       changeFrequency: 'always',
       priority: 1.0,
       alternates: { languages: { 'hi-IN': baseUrl + '/', 'en-IN': baseUrl + '/en' } },
     },
-    { url: `${baseUrl}/en`, lastModified: now, changeFrequency: 'daily', priority: 0.9, alternates: { languages: { 'hi-IN': baseUrl + '/', 'en-IN': baseUrl + '/en' } } },
+    { url: `${baseUrl}/en`, changeFrequency: 'daily', priority: 0.9, alternates: { languages: { 'hi-IN': baseUrl + '/', 'en-IN': baseUrl + '/en' } } },
+    { url: baseUrl+'/national-polls', alternates: { languages: { 'hi-IN':baseUrl+'/national-polls','en-IN':baseUrl+'/national-polls?lang=en' } } },
+    { url: baseUrl+'/national-polls?lang=en', alternates: { languages: { 'hi-IN':baseUrl+'/national-polls','en-IN':baseUrl+'/national-polls?lang=en' } } },
+    { url: baseUrl+'/trust' },
     {
       url: `${baseUrl}/rajasthan`,
-      lastModified: now,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/closed-polls`,
-      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.4,
     },
@@ -52,7 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const districts = await db.district.findMany({ where: { OR: [{ stateCode: 'RJ' }, { stateCode: null }] }, select: { nameEn: true } });
     districtUrls = districts.map((district) => ({
       url: `${baseUrl}/rajasthan/${encodeURIComponent(district.nameEn.toLowerCase())}`,
-      lastModified: now,
       changeFrequency: 'daily' as const,
       priority: 0.7,
     }));

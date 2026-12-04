@@ -5,8 +5,8 @@ import { db } from '@/lib/db';
 import { subscribeNewsletter } from '@/app/actions/newsletterAction';
 import Adsterra728 from '@/components/home/Adsterra728';
 const WHATSAPP_CHANNEL_URL='https://whatsapp.com/channel/0029VbEDUaJ5Ui2OzmpEYI3D';
-const MAIN_LINKS=[['/','Home'],['/en','JanPoll in English'],['/articles','News & articles'],['/create','Create a poll'],['/rajasthan','Rajasthan polls'],['/advertise','Advertising & partnerships'],['/editorial-policy','Editorial policy']];
-const HELP_LINKS=[['/guides','Poll guides & local issues'],['/about','About JanPoll'],['/how-it-works','How it works'],['/poll-banaye','How to create a poll'],['/videos','Video guides'],['/faq','Frequently asked questions'],['/feedback','Feedback & complaints'],['/contact','Contact us']];
+const MAIN_LINKS=[['/','Home'],['/en','JanPoll in English'],['/articles','News & articles'],['/create/national','Create a national poll'],['/national-polls','National polls'],['/create','Create a state poll'],['/rajasthan','Rajasthan polls'],['/advertise','Advertising & partnerships'],['/editorial-policy','Editorial policy']];
+const HELP_LINKS=[['/guides','Poll guides & local issues'],['/about','About JanPoll'],['/how-it-works','How it works'],['/trust','Trust & transparency'],['/poll-banaye','How to create a poll'],['/videos','Video guides'],['/faq','Frequently asked questions'],['/feedback','Feedback & complaints'],['/contact','Contact us']];
 const LEGAL_LINKS=[['/privacy-policy','Privacy policy'],['/terms','Terms & conditions'],['/disclaimer','Disclaimer'],['/contact','Contact us']];
 const SOCIALS=[['Telegram','https://t.me/janpollindia','telegram.svg'],['WhatsApp channel',WHATSAPP_CHANNEL_URL,'whatsapp.png'],['Facebook','https://www.facebook.com/profile.php?id=61595121995283','facebook.png'],['Instagram','https://www.instagram.com/janpoll.in','instagram.png'],['X','https://twitter.com/janpollindia','x.png']];
 export default async function Footer(){

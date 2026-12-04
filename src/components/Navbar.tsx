@@ -174,7 +174,9 @@ export default function Navbar() {
               {[
                 { href: '/', label: english ? 'Home' : 'होम' },
                 { href: english ? '/' : '/en', label: english ? 'हिंदी में पढ़ें' : 'English' },
-                { href: '/states', label: english ? 'Browse polls' : 'पोल देखें' },
+                { href: english ? '/national-polls?lang=en' : '/national-polls', label: english ? 'National polls' : 'राष्ट्रीय पोल' },
+                { href: '/states', label: english ? 'State polls' : 'राज्य के पोल' },
+                { href: english ? '/trust?lang=en' : '/trust', label: english ? 'Trust & transparency' : 'विश्वसनीयता और पारदर्शिता' },
                 { href: createHref, label: english ? '＋ Create a poll' : '＋ पोल बनाएँ' },
                 { href: '/my-polls', label: english ? 'My polls / Reference IDs' : 'मेरे पोल / Reference IDs' },
                 { href: '/articles', label: english ? 'News & articles' : 'समाचार और लेख' },
