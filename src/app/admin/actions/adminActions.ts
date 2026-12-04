@@ -80,6 +80,9 @@ export async function editPoll(formData: FormData) {
 
   try {
     await db.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT "id" FROM "Poll" WHERE "id"=${pollId} FOR UPDATE`;
+      const featured=await tx.poll.findUnique({where:{id:pollId},select:{dailyStartsAt:true}});
+      if(featured?.dailyStartsAt)return;
       // अवधि बढ़ाना: नई अंतिम तिथि = (मौजूदा अंतिम तिथि या आज, जो बाद की हो) + चुने हुए दिन
       let newDeadlineDays: number | undefined;
 
@@ -154,7 +157,7 @@ export async function deletePoll(formData: FormData) {
   if (!pollId) return;
 
   try {
-    await db.poll.delete({ where: { id: pollId } });
+    await db.poll.deleteMany({ where: { id: pollId, dailyStartsAt: null } });
     revalidatePath('/admin', 'layout');
     revalidatePath('/');
   } catch (error) {
@@ -170,8 +173,11 @@ export async function addPollOption(formData: FormData) {
   if (!pollId || !optionText) return;
 
   try {
-    await db.pollOption.create({
-      data: { pollId, text: optionText, voteCount: 0 },
+    await db.$transaction(async tx=>{
+      await tx.$queryRaw`SELECT "id" FROM "Poll" WHERE "id"=${pollId} FOR UPDATE`;
+      const poll=await tx.poll.findUnique({where:{id:pollId},select:{dailyStartsAt:true}});
+      if(!poll||poll.dailyStartsAt)return;
+      await tx.pollOption.create({data:{pollId,text:optionText,voteCount:0}});
     });
     revalidatePath('/admin', 'layout');
     revalidatePath(`/poll/${pollId}`);
