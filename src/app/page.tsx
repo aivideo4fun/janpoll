@@ -71,7 +71,7 @@ async function getHomeData(category: string, query = '') {
     }),
 
     query ? db.poll.findMany({
-      where: { AND: [{ active: true }, filters[category] || {}, { OR: [
+      where: { AND: [{ active: true, OR: [{ dailyStartsAt: null }, { dailyStartsAt: { lte: new Date() } }] }, filters[category] || {}, { OR: [
         { question: { contains: query, mode: 'insensitive' } },
         { districtName: { contains: query, mode: 'insensitive' } },
         { stateCode: { in: REGIONS.filter(r => `${r.name} ${r.en} ${r.code}`.toLowerCase().includes(query.toLowerCase())).map(r => r.code) } },
