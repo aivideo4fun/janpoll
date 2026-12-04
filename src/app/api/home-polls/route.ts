@@ -1,19 +1,9 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { isPollOpen } from '@/lib/poll-utils';
 
 export const dynamic = 'force-dynamic';
 
-function getDeadline(createdAt: Date, deadlineDays: number | null) {
-  const date = new Date(createdAt);
-  const days = deadlineDays ?? 7;
-  date.setDate(date.getDate() + days);
-  return date;
-}
-
-function isPollOpen(poll: any) {
-  const deadline = getDeadline(poll.createdAt, poll.deadlineDays);
-  return deadline.getTime() > Date.now();
-}
 
 export async function GET(request: Request) {
   try {
@@ -23,7 +13,7 @@ export async function GET(request: Request) {
 
     const [allPolls, voteSum] = await Promise.all([
       db.poll.findMany({
-        where: { active: true },
+        where: { active: true, OR: [{ dailyStartsAt: null }, { dailyStartsAt: { lte: new Date() } }] },
         select: {
           id: true,
           slug: true,
@@ -34,6 +24,8 @@ export async function GET(request: Request) {
           active: true,
           createdAt: true,
           deadlineDays: true,
+          dailyStartsAt: true,
+          dailyEndsAt: true,
           options: {
             select: { id: true, text: true, voteCount: true },
             orderBy: { createdAt: 'asc' },
@@ -44,7 +36,7 @@ export async function GET(request: Request) {
       db.pollOption.aggregate({ _sum: { voteCount: true } }),
     ]);
 
-    const activePolls = allPolls.filter(isPollOpen);
+    const activePolls = allPolls.filter(poll => isPollOpen(poll));
     const totalRunningPollsCount = activePolls.length;
 
     let pollsWithVotes = activePolls.map((poll) => {
