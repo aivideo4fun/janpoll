@@ -173,6 +173,7 @@ export default function Navbar() {
 
               {[
                 { href: '/', label: english ? 'Home' : 'होम' },
+                { href: english ? '/' : '/en', label: english ? 'हिंदी में पढ़ें' : 'English' },
                 { href: '/states', label: english ? 'Browse polls' : 'पोल देखें' },
                 { href: createHref, label: english ? '＋ Create a poll' : '＋ पोल बनाएँ' },
                 { href: '/my-polls', label: english ? 'My polls / Reference IDs' : 'मेरे पोल / Reference IDs' },

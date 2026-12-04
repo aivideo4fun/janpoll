@@ -1,0 +1,16 @@
+.jp-national-hero{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,54px);min-width:0;padding:clamp(20px,4vw,42px);border:1px solid #d8e8df;border-radius:24px;background:linear-gradient(115deg,#f2faf5 0%,#fff 70%);color:#064e3b}
+.jp-national-map{width:100%;max-width:224px;min-width:0;margin:0 auto;align-self:center}
+.jp-national-map-art{position:relative;aspect-ratio:667/777;width:100%;isolation:isolate}
+.jp-national-outline{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.jp-national-map-logo{position:absolute;left:39%;top:49%;transform:translate(-50%,-50%);width:39%;height:auto;max-width:112px;object-fit:contain}
+.jp-national-map-credit{font:400 9px/1.4 system-ui,sans-serif;color:#64756c;text-align:center;margin-top:5px}
+.jp-national-map-credit a{text-decoration:underline}
+.jp-national-content{min-width:0}
+.jp-national-hero .jp-national-heading{margin:0;color:#064e3b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(29px,4.6vw,55px);font-weight:800;letter-spacing:-.045em;line-height:1.12;overflow-wrap:normal}
+.jp-national-hero .jp-national-subtitle{margin:16px 0 24px;color:#526b60;font-family:"Noto Sans Devanagari","Nirmala UI",JanPollDevanagari,Mangal,system-ui,sans-serif;font-weight:500;font-size:clamp(16px,2vw,20px);line-height:1.7;letter-spacing:0}
+.jp-national-actions{display:flex;flex-flow:row nowrap;align-items:stretch;gap:12px;width:100%}
+.jp-national-hero .jp-national-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:48px;padding:11px 20px;border:1px solid #087d57;border-radius:12px;font-family:"Noto Sans Devanagari","Nirmala UI",JanPollDevanagari,Mangal,system-ui,sans-serif;font-size:clamp(13px,1.7vw,16px);font-weight:700;line-height:1.5;white-space:nowrap;text-decoration:none}
+.jp-national-hero .jp-national-primary{background:#087d57;color:#fff}
+.jp-national-hero .jp-national-secondary{background:#fff;color:#086444}
+.jp-national-hero .jp-national-button:focus-visible{outline:3px solid #087d57;outline-offset:3px}
+@media(max-width:640px){.jp-national-hero{grid-template-columns:1fr;gap:16px;padding:20px 14px;text-align:center;border-radius:20px}.jp-national-map{max-width:144px}.jp-national-hero .jp-national-heading{font-size:clamp(26px,7vw,37px);letter-spacing:-.035em}.jp-national-hero .jp-national-subtitle{margin:10px 0 18px;font-size:15px}.jp-national-actions{justify-content:center;gap:8px}.jp-national-hero .jp-national-button{flex:1 1 0;padding:9px 6px;min-height:46px;font-size:clamp(11px,3.4vw,15px)}.jp-national-hero .jp-national-primary{flex-grow:1.35}}
