@@ -13,6 +13,7 @@ export const runtime = 'nodejs';
 
 const createSchema = z.object({
   stateCode: z.string().trim().min(1).max(10),
+  national: z.literal(true).optional(),
   question: z.string().trim().min(5).max(500),
   options: z.array(z.string().trim().min(1).max(255)).min(2).max(15),
   deadlineDays: z.number().int().min(1).max(60),
@@ -147,12 +148,12 @@ export async function POST(request: Request) {
       input.stateCode.toUpperCase(),
     );
 
-    if (!region) {
-      return NextResponse.json(
-        { message: 'मान्य राज्य चुनें।' },
-        { status: 400 },
-      );
+    const national = input.national === true && input.stateCode === 'IN';
+    if ((!national && !region) || (input.national && !national)) {
+      return NextResponse.json({ message: 'मान्य राज्य या राष्ट्रीय पोल चुनें।' }, { status: 400 });
     }
+    const scope = national ? 'NATIONAL' : 'STATE';
+    const stateCode = national ? null : region!.code;
 
     const normalized = input.options.map((option) =>
       option.normalize('NFC').toLocaleLowerCase(),
@@ -169,8 +170,8 @@ export async function POST(request: Request) {
       poll.creatorEmail === creatorEmail &&
       poll.creatorGuestHash === creator.guestHash &&
       poll.question === input.question &&
-      poll.scope === 'STATE' &&
-      poll.stateCode === region.code &&
+      poll.scope === scope &&
+      poll.stateCode === stateCode &&
       poll.districtId === null &&
       poll.electionType === null &&
       poll.topic === 'others' &&
@@ -222,8 +223,8 @@ export async function POST(request: Request) {
           creatorEmail,
           creatorGuestHash: creator.guestHash,
 
-          scope: 'STATE',
-          stateCode: region.code,
+          scope,
+          stateCode,
 
           // Legacy fields retained internally for compatibility.
           categoryType: 'non-political',
