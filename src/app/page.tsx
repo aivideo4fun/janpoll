@@ -1,12 +1,12 @@
 import { getTrendingStates } from '@/lib/state-trending';
-import { getRecentSessions, getIssuePoll } from '@/lib/home-community';
+import { getIssuePoll } from '@/lib/home-community';
 import HomeGuides from '@/components/home/HomeGuides';
 import { getTodayTopPolls } from '@/lib/home-ranking';
 import HomeNews from '@/components/home/HomeNews';
 import HomeMotion from '@/components/home/HomeMotion';
 import HomeAnnouncements from '@/components/home/HomeAnnouncements';
 import VideoSection from '@/components/home/VideoSection';
-import StateArt from '@/components/home/StateArt';
+import NationalHero from '@/components/home/NationalHero';
 import StateDirectory from '@/components/home/StateDirectory';
 import Adsterra728 from '@/components/home/Adsterra728';
 import { ArrowRight, Plus, SquarePen, ListChecks, Share2 } from 'lucide-react';
@@ -69,8 +69,6 @@ async function getHomeData(category: string, query = '') {
       _sum: { voteCount: true },
     }),
 
-    getRecentSessions(),
-
     query ? db.poll.findMany({
       where: { AND: [{ active: true }, filters[category] || {}, { OR: [
         { question: { contains: query, mode: 'insensitive' } },
@@ -98,7 +96,6 @@ async function getHomeData(category: string, query = '') {
   const [
     pollCountResult,
     voteCountResult,
-    userCountResult,
     pollsResult,
     statesResult,
   ] = results;
@@ -126,11 +123,6 @@ async function getHomeData(category: string, query = '') {
     voteCount:
       voteCountResult.status === 'fulfilled'
         ? voteCountResult.value._sum.voteCount ?? 0
-        : null,
-
-    userCount:
-      userCountResult.status === 'fulfilled'
-        ? userCountResult.value
         : null,
 
     polls:
@@ -278,19 +270,16 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
   const stateVotes = trending===null?null:Object.fromEntries((trending || []).map(state=>[state.code,state.votes]));
   const metric = (value:number|null)=>value===null?'—':numbers.format(value);
   return <main className="jh-home" lang="hi"><div className="jh-shell"><HomeMotion />
-    <section className="jh-panel jh-rajasthan" aria-labelledby="jh-rajasthan-title">
-      <h1 id="jh-rajasthan-title">राजस्थान की जनता की आवाज़</h1>
-      <div className="jh-rajasthan-content"><StateArt code="RJ" variant="featured" /><div><p className="jh-featured-name">राजस्थान</p><p className="jh-featured-copy">अपने गांव, पंचायत और जिले की राय जानें।</p><div className="jh-actions"><Link href="/rajasthan" className="jh-button jh-primary">राजस्थान के पोल देखें <ArrowRight aria-hidden="true" /></Link><Link href="/create/rajasthan?state=rajasthan" className="jh-button jh-secondary">पोल बनाएं</Link></div></div></div>
-    </section>
-    <section className="jh-panel jh-create" aria-labelledby="jh-create-title"><div><span className="jh-kicker">आसान • ऑनलाइन • स्थानीय</span><h2 id="jh-create-title">आपकी राय मायने रखती है</h2><p className="jh-section-copy">अपने गांव, शहर और राज्य के मुद्दों पर सवाल पूछें।</p><div className="jh-actions"><Link href="/create" className="jh-button jh-primary"><Plus aria-hidden="true" /> अपना पोल बनाएं</Link><a href="#live-polls" className="jh-button jh-secondary">पोल देखें</a></div></div><ol className="jh-steps" aria-label="पोल बनाने के तीन कदम">{[{title:'सवाल लिखें',Icon:SquarePen},{title:'विकल्प जोड़ें',Icon:ListChecks},{title:'पोल शेयर करें',Icon:Share2}].map(({title,Icon},i)=><li key={title}><span className="jh-step-number">{i+1}</span><span className="jh-step-icon"><Icon aria-hidden="true" /></span><span>{title}</span></li>)}</ol><p className="jh-create-note">शुरू करने के लिए “अपना पोल बनाएं” दबाएं और Google से लॉगिन करें।</p></section>
+    <NationalHero language="hi" />
+    <section className="jh-panel jh-create" aria-labelledby="jh-create-title"><div><span className="jh-kicker">आसान • ऑनलाइन • स्थानीय</span><h2 id="jh-create-title">आपकी राय मायने रखती है</h2><p className="jh-section-copy">देश के मुद्दों पर सवाल पूछें और अपनी राय साझा करें।</p><div className="jh-actions"><Link href="/create/national" className="jh-button jh-primary"><Plus aria-hidden="true" /> अपना पोल बनाएं</Link><a href="#live-polls" className="jh-button jh-secondary">पोल देखें</a></div></div><ol className="jh-steps" aria-label="पोल बनाने के तीन कदम">{[{title:'सवाल लिखें',Icon:SquarePen},{title:'विकल्प जोड़ें',Icon:ListChecks},{title:'पोल शेयर करें',Icon:Share2}].map(({title,Icon},i)=><li key={title}><span className="jh-step-number">{i+1}</span><span className="jh-step-icon"><Icon aria-hidden="true" /></span><span>{title}</span></li>)}</ol><p className="jh-create-note">शुरू करने के लिए “अपना पोल बनाएं” दबाएं और Google से लॉगिन करें।</p></section>
     <HomeAnnouncements />
     <section className="jh-panel" aria-labelledby="community-stats"><h2 id="community-stats">JanPoll पर जनता की भागीदारी</h2><dl className="jh-community-stats">
-      {[["कुल पोल",data.pollCount],["कुल दर्ज वोट",data.voteCount],["वोट वाले राज्य / UT",trending===null?null:trending.length],["सक्रिय सत्र · 5 मिनट*",data.userCount]].map(([label,value])=><div key={String(label)}><dt>{label}</dt><dd>{metric(value as number|null)}</dd></div>)}
-    </dl><p className="jh-metric-note">*पिछले 5 मिनट में गतिविधि वाली, analytics की सहमति देने वाली sessions का अनुमान; यह अलग-अलग लोगों की सटीक संख्या नहीं है। आँकड़े सरकारी चुनाव परिणाम नहीं हैं।</p></section>
+      {[["कुल पोल",data.pollCount],["कुल दर्ज वोट",data.voteCount],["वोट वाले राज्य / UT",trending===null?null:trending.length]].map(([label,value])=><div key={String(label)}><dt>{label}</dt><dd>{metric(value as number|null)}</dd></div>)}
+    </dl><p className="jh-metric-note">दर्ज वोट भागीदारी दर्शाते हैं; ये सरकारी चुनाव परिणाम नहीं हैं।</p></section>
     <StateDirectory query={query} votes={stateVotes} />
     {trending===null && <p role="status" className="jh-metric-note">राज्यों के vote totals अभी उपलब्ध नहीं हैं; नाम के अनुसार दिखाए गए हैं।</p>}
     <Adsterra728 placement="home" />
-    <section className="jh-panel" id="live-polls" aria-labelledby="polls-title"><div className="jh-section-head"><h2 id="polls-title">{query ? 'आपकी खोज के पोल' : 'आज के सबसे ज़्यादा वोट वाले 4 पोल'}</h2><Link href="/rajasthan" className="jh-text-link">और पोल देखें →</Link></div>
+    <section className="jh-panel" id="live-polls" aria-labelledby="polls-title"><div className="jh-section-head"><h2 id="polls-title">{query ? 'आपकी खोज के पोल' : 'आज के सबसे ज़्यादा वोट वाले 4 पोल'}</h2><Link href="/national-polls" className="jh-text-link">और पोल देखें →</Link></div>
       {!query && <p className="jh-metric-note">आज 00:00 से अभी तक मिले votes के आधार पर · भारतीय समय (IST) · लगभग हर 30 सेकंड में अपडेट।</p>}
       {query && <p className="jh-search-status" role="status">खोज: “{query}” <Link href="/#live-polls">खोज हटाएं ×</Link></p>}
       <nav className="jh-categories" aria-label="पोल श्रेणियां">{CATEGORIES.map(item => <Link key={item.slug} href={`/?category=${item.slug}${query ? `&q=${encodeURIComponent(query)}` : ''}#live-polls`} className={selectedCategory === item.slug ? 'jh-category jh-selected' : 'jh-category'} aria-current={selectedCategory === item.slug ? 'page' : undefined}>{item.label}</Link>)}</nav>
