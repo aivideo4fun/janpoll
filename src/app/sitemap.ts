@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // सभी एक्टिव पोल्स (एक sitemap में अधिकतम 50,000 URL की सीमा है)
   try {
     const polls = await db.poll.findMany({
-      where: { active: true },
+      where: { active: true, OR: [{ dailyStartsAt: null }, { dailyStartsAt: { lte: new Date() } }] },
       select: { id: true, slug: true, updatedAt: true },
       orderBy: { createdAt: 'desc' },
       take: 45000,
