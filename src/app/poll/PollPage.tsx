@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { accountRequiredForVote } from '@/lib/voting-policy';
 import { hasAlreadyVoted } from '@/lib/voter';
-import { isPollOpen } from '@/lib/poll-utils';
+import { isPollOpen, getPollDeadline } from '@/lib/poll-utils';
 import { getRegionByCode } from '@/lib/regions';
 
 import SmartBackLink from '@/components/SmartBackLink';
@@ -29,6 +29,7 @@ export async function generateMetadata({
     select: {
       question: true,
       active: true,
+      dailyStartsAt: true,
       scope: true,
       stateCode: true,
       districtName: true,
@@ -36,7 +37,7 @@ export async function generateMetadata({
     },
   });
 
-  if (!poll) {
+  if (!poll || (poll.dailyStartsAt && poll.dailyStartsAt > new Date())) {
     return {
       title: 'पोल नहीं मिला | JanPoll India',
       description: 'यह पोल उपलब्ध नहीं है।',
@@ -87,6 +88,8 @@ export default async function PollPage({ params }: Props) {
       id: true,
       question: true,
       deadlineDays: true,
+      dailyStartsAt: true,
+      dailyEndsAt: true,
       active: true,
       requiresLogin: true,
       createdAt: true,
@@ -291,6 +294,7 @@ export default async function PollPage({ params }: Props) {
             createHref,
             question: poll.question,
             deadlineDays: poll.deadlineDays,
+            endsAt: getPollDeadline(poll).toISOString(),
             createdAt: poll.createdAt.toISOString(),
             options: poll.options,
           }}

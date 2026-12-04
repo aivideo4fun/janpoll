@@ -111,6 +111,8 @@ async function castVoteInner(
             active: true,
             createdAt: true,
             deadlineDays: true,
+            dailyStartsAt: true,
+            dailyEndsAt: true,
             requiresLogin: true,
             options: {
               where: { id: optionId },
@@ -219,6 +221,7 @@ async function castVoteInner(
       // failure के रूप में न दिखाएँ।
       try {
         revalidatePath('/');
+        revalidatePath('/en');
         revalidatePath('/rajasthan', 'layout');
         revalidatePath('/state/[slug]', 'page');
         revalidatePath(`/poll/${pollId}`, 'layout');

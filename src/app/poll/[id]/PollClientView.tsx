@@ -33,6 +33,7 @@ type Poll = {
   createHref?: string;
   question: string;
   deadlineDays: number | null;
+  endsAt?: string;
   createdAt: string | Date;
   options: {
     id: string;
@@ -119,10 +120,12 @@ async function getDeviceSig(): Promise<string | undefined> {
 function Countdown({
   createdAt,
   deadlineDays,
+  endsAt,
   isOpen,
 }: {
   createdAt: string | Date;
   deadlineDays: number | null;
+  endsAt?: string;
   isOpen: boolean;
 }) {
   const [label, setLabel] = useState('समय सीमा जाँची जा रही है…');
@@ -130,7 +133,7 @@ function Countdown({
   useEffect(() => {
     if (!isOpen) return;
 
-    const deadline = getDeadline(
+    const deadline = endsAt ? new Date(endsAt).getTime() : getDeadline(
       new Date(createdAt),
       deadlineDays,
     ).getTime();
@@ -162,7 +165,7 @@ function Countdown({
     const timer = window.setInterval(update, 1000);
 
     return () => window.clearInterval(timer);
-  }, [createdAt, deadlineDays, isOpen]);
+  }, [createdAt, deadlineDays, endsAt, isOpen]);
 
   return <span>{isOpen ? label : 'पोल बंद है'}</span>;
 }
@@ -386,6 +389,7 @@ export default function PollClientView({
               <Countdown
                 createdAt={poll.createdAt}
                 deadlineDays={poll.deadlineDays}
+                endsAt={poll.endsAt}
                 isOpen={isOpen}
               />
             </span>

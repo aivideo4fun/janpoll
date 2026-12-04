@@ -23,6 +23,9 @@ model Poll {
   isVerified   Boolean @default(false)
   deadlineDays Int     @default(3)
   active       Boolean @default(true)
+  // Only admin-created featured questions have an explicit voting window.
+  dailyStartsAt DateTime?
+  dailyEndsAt   DateTime?
 
   scope               PollScope @default(NATIONAL)
   stateCode           String?   @db.VarChar(10)
@@ -69,6 +72,7 @@ model Poll {
   options PollOption[]
   votes   Vote[]
 
+  @@index([dailyStartsAt, dailyEndsAt])
   @@index([slug])
   @@index([active])
   @@index([scope, stateCode, active, createdAt])

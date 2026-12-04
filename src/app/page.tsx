@@ -1,3 +1,4 @@
+import DailyQuestion from '@/components/home/DailyQuestion';
 import { getTrendingStates } from '@/lib/state-trending';
 import { getIssuePoll } from '@/lib/home-community';
 import HomeGuides from '@/components/home/HomeGuides';
@@ -271,6 +272,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
   const metric = (value:number|null)=>value===null?'—':numbers.format(value);
   return <main className="jh-home" lang="hi"><div className="jh-shell"><HomeMotion />
     <NationalHero language="hi" />
+    <DailyQuestion language="hi" />
     <section className="jh-panel jh-create" aria-labelledby="jh-create-title"><div><span className="jh-kicker">आसान • ऑनलाइन • स्थानीय</span><h2 id="jh-create-title">आपकी राय मायने रखती है</h2><p className="jh-section-copy">देश के मुद्दों पर सवाल पूछें और अपनी राय साझा करें।</p><div className="jh-actions"><Link href="/create/national" className="jh-button jh-primary"><Plus aria-hidden="true" /> अपना पोल बनाएं</Link><a href="#live-polls" className="jh-button jh-secondary">पोल देखें</a></div></div><ol className="jh-steps" aria-label="पोल बनाने के तीन कदम">{[{title:'सवाल लिखें',Icon:SquarePen},{title:'विकल्प जोड़ें',Icon:ListChecks},{title:'पोल शेयर करें',Icon:Share2}].map(({title,Icon},i)=><li key={title}><span className="jh-step-number">{i+1}</span><span className="jh-step-icon"><Icon aria-hidden="true" /></span><span>{title}</span></li>)}</ol><p className="jh-create-note">शुरू करने के लिए “अपना पोल बनाएं” दबाएं और Google से लॉगिन करें।</p></section>
     <HomeAnnouncements />
     <section className="jh-panel" aria-labelledby="trust-home"><h2 id="trust-home">विश्वसनीय जनमत, स्पष्ट जानकारी</h2><p className="jh-section-copy">पोल में भाग लेने वाले लोगों की राय देखें। मतदान के तरीके, सुरक्षा और परिणामों की सीमाओं को समझें।</p><Link href="/trust" className="jh-text-link">JanPoll की पारदर्शिता और मतदान सुरक्षा →</Link></section>
