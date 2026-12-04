@@ -124,7 +124,7 @@ export default async function PollPage({ params }: Props) {
     },
   });
 
-  if (!poll) {
+  if (!poll || (poll.dailyStartsAt && poll.dailyStartsAt > new Date())) {
     notFound();
   }
 
