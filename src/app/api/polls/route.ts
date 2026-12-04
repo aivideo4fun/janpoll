@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const [polls, voteSum] = await Promise.all([
       db.poll.findMany({
-        where: { active: true },
+        where: { active: true, OR: [{ dailyStartsAt: null }, { dailyStartsAt: { lte: new Date() } }] },
         select: {
           id: true,
           slug: true,
@@ -17,6 +17,7 @@ export async function GET() {
           active: true,
           createdAt: true,
           deadlineDays: true,
+          dailyEndsAt: true,
           options: {
             select: {
               id: true,
