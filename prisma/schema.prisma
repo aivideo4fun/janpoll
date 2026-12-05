@@ -183,6 +183,7 @@ model User {
   accounts Account[]
   sessions Session[]
   votes    Vote[]
+  articleComments ArticleComment[]
 }
 
 model VerificationToken {
@@ -351,6 +352,9 @@ model Article {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  readers ArticleReader[]
+  comments ArticleComment[]
+
   @@index([published, publishedAt])
 }
 
@@ -410,4 +414,30 @@ model HomeVideo {
   updatedAt   DateTime @updatedAt
 
   @@index([published, sortOrder])
+}
+
+model ArticleReader {
+  articleId String
+  browserId String @db.VarChar(64)
+  viewed Boolean @default(false)
+  liked Boolean @default(false)
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  @@id([articleId, browserId])
+  @@index([articleId, viewed])
+  @@index([articleId, liked])
+}
+
+model ArticleComment {
+  id String @id @default(cuid())
+  articleId String
+  userId String
+  body String @db.VarChar(1000)
+  approved Boolean @default(false)
+  createdAt DateTime @default(now())
+  minuteBucket Int
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, minuteBucket])
+  @@index([articleId, approved, createdAt])
+  @@index([approved, createdAt])
 }
