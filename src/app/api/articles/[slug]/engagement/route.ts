@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { db } from '@/lib/db';
 import { googleAuthOptions } from '@/lib/google-auth';
+import { takeRateLimit } from '@/lib/rate-limit';
 import { validReader, commentBody } from '@/lib/article-engagement';
 export const dynamic='force-dynamic';
 const cookie='jp_article_reader';
@@ -41,6 +42,7 @@ export async function POST(req:NextRequest,ctx:Context){
   const reader=req.cookies.get(cookie)?.value;
   if(!validReader(reader)||!reader)return reply({error:'Please reload the article'},409);
   if(body.action==='view'||body.action==='like'){
+   if(!(await takeRateLimit('article-engagement',reader,30,60)).allowed)return reply({error:'Please try again shortly'},429);
    if(body.action==='like'&&typeof body.liked!=='boolean')return reply({error:'Invalid like'},400);
    const change=body.action==='view'?{viewed:true}:{liked:body.liked as boolean};
    await db.articleReader.upsert({where:{articleId_browserId:{articleId:id,browserId:reader}},create:{articleId:id,browserId:reader,...change},update:change});
