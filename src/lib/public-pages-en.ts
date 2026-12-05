@@ -146,6 +146,12 @@ export const PUBLIC_PAGES_EN: Record<string,InfoPage> = {
     "updated": "22 October 2026",
     "sections": [
       {
+        "heading": "Article engagement and comments",
+        "paragraphs": [
+          "Article views and likes use a random browser cookie and associated article activity records to estimate engagement and reduce duplicate counts. The cookie lasts up to one year. These counts are not verified unique people. Comments require a signed-in account and are reviewed by administrators before publication. Approved comments display your public name, comment text and posting date, not your email. Contact support to request removal."
+        ]
+      },
+      {
         "heading": "Account and poll information",
         "paragraphs": [
           "Creating a new poll requires Google sign-in. A name, email address and profile image may be received from the provider. You can optionally save a mobile number in Profile and clear it later by saving the field empty. It is self-reported, not OTP verified, and is available only to authorized administrators for account administration and support; it is not shown publicly. Creator name and email are available to authorized administrators and the creator; they are not published on the public poll page. Poll questions, options and published results are public. A creator reference ID is separate from a public share link and is used for owner/admin management."

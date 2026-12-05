@@ -74,6 +74,13 @@ export const googleAuthOptions: NextAuthOptions = {
   ],
 
   secret: process.env.NEXTAUTH_SECRET,
+  pages: { error: '/auth/error' },
+  logger: {
+    error(code, metadata) {
+      const detail = (metadata as { error?: { name?: string; code?: string } } | undefined)?.error;
+      console.error('[JanPoll auth]', code, detail?.name || '', typeof detail?.code === 'string' && /^[A-Z0-9_]{1,40}$/.test(detail.code) ? detail.code : '');
+    },
+  },
 
   session: {
     strategy: 'jwt',
@@ -96,12 +103,14 @@ export const googleAuthOptions: NextAuthOptions = {
           }
         | undefined;
 
-      return Boolean(
+      const verified = Boolean(
         user.email &&
           googleProfile?.email_verified === true &&
           googleProfile.email?.toLowerCase() ===
             user.email.toLowerCase(),
       );
+      if (!verified) console.warn('[JanPoll auth] Google verified-email check rejected');
+      return verified;
     },
 
     async jwt({ token, user, account }) {
